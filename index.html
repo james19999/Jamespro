@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:light;--blue:#1238F0;--ink:#08124a;--sun:#FFC61A;--mist:#e9edff;--grey:#465080;--ease:cubic-bezier(.2,1.4,.4,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Outfit,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:820;line-height:1.06;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4.6vw,48px)}h3{font-size:21px;line-height:1.2}
@@ -32,11 +32,21 @@ p{margin:0;max-width:62ch}a{color:inherit}
 
 <style>
 #draft{background:var(--sun);padding:10px max(5vw,16px);font-size:15px;font-weight:600;text-align:center}#draft p{margin:auto}
-.hero{background:var(--blue);color:#fff;padding:0 max(5vw,16px)}
-nav{display:flex;align-items:center;gap:26px;padding:20px 0;font-weight:600}
-nav b{font-size:21px;font-weight:820;margin-right:auto}
-nav b{display:flex;align-items:center;gap:12px}nav b svg{width:42px;height:44px;margin:0}nav b .tri{transform-box:fill-box;transform-origin:center;animation:beat 3s infinite}@keyframes beat{0%,70%,100%{transform:none}80%{transform:scale(1.25)}90%{transform:scale(.92)}}
-nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.hero{background:var(--blue);color:#fff;padding:20px max(5vw,16px) 0}
+.bar{position:sticky;top:0;z-index:50;background:var(--blue);color:#fff;padding:0 max(5vw,16px);border-bottom:1px solid #5470f5}
+nav{max-width:1180px;margin:auto;height:72px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+nav a{text-decoration:none}.logo{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:820;min-height:44px}.logo svg{width:40px;height:42px}
+.logo .tri{transform-box:fill-box;transform-origin:center;animation:beat 3s infinite}@keyframes beat{0%,70%,100%{transform:none}80%{transform:scale(1.25)}90%{transform:scale(.92)}}
+#menu{display:flex;align-items:center;gap:30px}#menu a{padding:10px 0;position:relative}
+#menu a:not(.go)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+#menu a:not(.go):hover::after,#menu a.act::after{transform:none}
+#menu .go{background:var(--sun);color:var(--ink);border-radius:9px;padding:11px 20px;font-weight:700}
+#mb{display:none;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:#fff;cursor:pointer;padding:0}
+#mb i{display:block;width:26px;height:3px;border-radius:2px;background:currentColor;margin:5px auto;transition:transform .25s,opacity .2s}
+.open #mb i:nth-child(1){transform:translateY(8px) rotate(45deg)}.open #mb i:nth-child(2){opacity:0}.open #mb i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:760px){nav{height:64px}#mb{display:block}
+#menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);padding:10px max(5vw,16px) 22px;flex-direction:column;align-items:stretch;gap:0}.open #menu{display:flex;animation:dp .25s ease-out}
+#menu a{padding:15px 0;font-size:19px;border-bottom:1px solid #33408a}#menu a:not(.go)::after{display:none}#menu a.act{color:var(--sun)}#menu .go{margin-top:18px;border:0;text-align:center;padding:15px}}
 .hero .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(36px,5.2vw,60px)}
 .hero p{font-size:19px;margin:22px 0 30px}
@@ -56,11 +66,14 @@ nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
 .l1,.l2{animation:l1 9s infinite}.l2{animation-name:l2}@keyframes l1{0%,36%{transform:translateX(-290px)}42%{transform:translateX(12px)}45%,100%{transform:none}}@keyframes l2{0%,38%{transform:translateX(290px)}44%{transform:translateX(-12px)}47%,100%{transform:none}}
 .sq{animation:sq 9s infinite}@keyframes sq{0%,40%{transform:scale(0)}48%{transform:rotate(180deg)}60%,100%{transform:rotate(360deg)}}
 .s3 .jp{animation:jp 9s infinite}.s3 .tri{animation:tr 9s infinite}@keyframes jp{0%,66.7%{transform:translateY(700px)}72%{transform:translateY(-30px)}75%,100%{transform:none}}@keyframes tr{0%,75%{transform:scale(0)}80%{transform:scale(1.35)}84%,90%{transform:none}93%{transform:scale(1.2)}96%,100%{transform:none}}
-@media(max-width:760px){.hero .g{grid-template-columns:minmax(0,1fr)}nav .h{display:none}.hero .g svg{max-width:350px}.cta .btn{flex:1 1 100%}}
+@media(max-width:760px){.hero .g{grid-template-columns:minmax(0,1fr)}.hero .g svg{max-width:350px}.cta .btn{flex:1 1 100%}}
 </style>
 <div id="draft"><p>Version de travail : les cases en pointillés sont à compléter avant la mise en ligne.</p></div>
-<header class="hero"><div class="in">
-<nav aria-label="Menu"><b><svg viewBox="262 260 532 560" aria-hidden="true"><path class="jp" fill="#fff" d="M457 272H624A158 158 0 0 1 624 588H548V671A137 137 0 0 1 274 671H365.5A45.7 45.7 0 0 0 457 671Z"/><path class="tri" d="M570 370V490L677 430Z" fill="#FFC61A" stroke="#FFC61A" stroke-width="22" stroke-linejoin="round"/></svg>James Pro</b><a class="h" href="#programme">Programme</a><a class="h" href="#formateur">Formateur</a><a class="h" href="#questions">Questions</a><a href="#offre">S'inscrire</a></nav>
+<div class="bar" id="bar"><nav aria-label="Menu"><a class="logo" href="#haut"><svg viewBox="262 260 532 560" aria-hidden="true"><path class="jp" fill="#fff" d="M457 272H624A158 158 0 0 1 624 588H548V671A137 137 0 0 1 274 671H365.5A45.7 45.7 0 0 0 457 671Z"/><path class="tri" d="M570 370V490L677 430Z" fill="#FFC61A" stroke="#FFC61A" stroke-width="22" stroke-linejoin="round"/></svg>James Pro</a>
+<button id="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+<div id="menu"><a href="#programme">Programme</a><a href="#videos">Vidéos</a><a href="#formateur">Formateur</a><a href="#questions">Questions</a><a class="go" href="#offre">S'inscrire</a></div></nav></div>
+<header class="hero" id="haut"><div class="in">
+
 <div class="g">
 <div><h1><span style="--i:0">Du</span> <span style="--i:1">premier</span> <span style="--i:2">montage</span> <span style="--i:3">au</span> <span style="--i:4">motion</span> <span style="--i:5">design</span> <span style="--i:6">avec</span> <span style="--i:7">l'IA</span></h1>
 <p>Une formation en 11 modules : le montage sur CapCut Mobile, de zéro jusqu'à la vidéo publicitaire, puis le motion design avec Claude.</p>
@@ -184,6 +197,17 @@ footer h2{max-width:16ch}footer small{display:block;margin-top:44px;padding-top:
 <footer class="band"><div class="in"><div class="g"><h2>Prêt à monter votre première vidéo ?</h2><a class="btn y" data-buy href="#offre">Rejoindre la formation</a></div>
 <small>© 2026 James Pro, votre partenaire digital. WhatsApp : +33 7 80 19 74 21.<br>Formation indépendante, sans lien officiel avec CapCut, Anthropic (Claude), Telegram ou Chariow. Les marques citées appartiennent à leurs propriétaires.</small></div></footer>
 
+<style>
+footer.band{padding-bottom:120px}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:18px;z-index:40;display:flex;align-items:center;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:40px;padding:5px;text-decoration:none;font-size:16px;font-weight:700;line-height:1.2;animation:wa .7s var(--ease) 1s backwards;transition:transform .25s var(--ease)}
+@keyframes wa{from{transform:translateY(120px)}}.wa:hover{transform:translateY(-3px)}
+.wa svg{flex:none;width:50px;height:50px;display:block}.wa span{display:block;overflow:hidden;white-space:nowrap;max-width:420px;padding:0 18px 0 12px;transition:max-width .35s ease,padding .35s ease}
+@media(min-width:761px){.mbr{display:none}}
+.wa.mini:not(:hover):not(:focus-visible) span{max-width:0;padding:0}
+@media(max-width:760px){.wa{font-size:15px}.wa span{max-width:190px}}
+</style>
+<a class="wa" id="wa" href="https://wa.me/33780197421" target="_blank" rel="noopener" aria-label="Envoyez un message à James sur WhatsApp"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#25D366"/><path d="M25 11a14 14 0 0 0-12 21.200L11 39l7-1.900A14 14 0 1 0 25 11z" fill="#fff"/><path d="M20.500 17.500c-1 0-2.500 1.200-2.500 3.300 0 4.700 6 10.700 10.900 10.700 2 0 3.200-1.400 3.200-2.500 0-.6-3-2.200-3.600-2.200-.7 0-1.400 1.700-2 1.700-1 0-4.500-3.300-4.500-4.400 0-.6 1.500-1.200 1.500-2 0-.6-1.400-4.600-3-4.600z" fill="#1aa851"/></svg><span>Envoyez un message<br class="mbr"> à James sur WhatsApp</span></a>
+
 <script>
 /* ============================================================
    À MODIFIER ICI : tout ce qui est propre à votre formation.
@@ -276,6 +300,25 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   document.querySelectorAll('.tl li,.ph,.of article').forEach(e => seen.observe(e));
   const tl = $('tl'), move = () => { const r = tl.getBoundingClientRect(); tl.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height + innerHeight * .15)))) };
   addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+}
+
+// Menu fixe, menu du téléphone et bouton WhatsApp flottant
+{
+  const bar = $('bar'), mb = $('mb'), wb = $('wa'), links = [...document.querySelectorAll('#menu a')];
+  const menu = o => { bar.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu') };
+  mb.onclick = () => menu(!bar.classList.contains('open'));
+  links.forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); mb.focus() } });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) menu(false) });
+  let last = scrollY;
+  const nav = () => {
+    const y = scrollY, end = innerHeight + y > document.documentElement.scrollHeight - 200;
+    if (Math.abs(y - last) > 6) { wb.classList.toggle('mini', y > last && y > 250 && !end); last = y }
+    let cur = null; links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (!t.hidden && t.getBoundingClientRect().top < innerHeight * .4) if (!cur || t.offsetTop > cur.t.offsetTop) cur = { a, t } });
+    links.forEach(a => a.classList.toggle('act', !!cur && cur.a === a));
+  };
+  addEventListener('scroll', nav, { passive: true }); nav();
+  if ($('videos').hidden) links[1].hidden = true;
 }
 }
 </script>
